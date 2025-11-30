@@ -1,0 +1,79 @@
+# -------------------------------
+# PYTHON & ENVIRONMENT
+# -------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.env
+*.egg-info/
+dist/
+build/
+
+# -------------------------------
+# DATASETS & GENERATED FILES
+# -------------------------------
+data/raw/
+data/processed/
+*.csv
+*.zip
+*.tar
+*.tar.gz
+*.npy
+
+# Keep train.csv and val.csv if needed
+!data/train.csv
+!data/val.csv
+
+# -------------------------------
+# MODELS & CHECKPOINTS
+# -------------------------------
+models/*.pth
+models/*.pt
+models/*.ckpt
+models/model_registry.json
+
+# Allow saving best models manually if needed
+!models/README.md
+
+# -------------------------------
+# EXPERIMENT TRACKING (MLflow)
+# -------------------------------
+mlruns/
+*.db
+
+# -------------------------------
+# JUPYTER NOTEBOOK
+# -------------------------------
+.ipynb_checkpoints/
+*.ipynb_convert/
+*.nbconvert/
+
+# -------------------------------
+# VS CODE
+# -------------------------------
+.vscode/
+*.code-workspace
+
+# -------------------------------
+# LOGS & TEMPORARY FILES
+# -------------------------------
+logs/
+*.log
+*.out
+*.tmp
+*.swp
+
+# -------------------------------
+# DOCKER
+# -------------------------------
+docker/*.log
+docker/.cache/
+
+# -------------------------------
+# STREAMLIT CACHE
+# -------------------------------
+.streamlit/
+.cache/
