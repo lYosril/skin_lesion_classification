@@ -1,0 +1,49 @@
+# -------------------------
+# Core Python + Deep Learning
+# -------------------------
+torch
+torchvision
+torchaudio
+timm
+
+# -------------------------
+# Data handling
+# -------------------------
+numpy
+pandas
+opencv-python
+pillow
+albumentations
+scikit-learn
+
+# -------------------------
+# MLOps & Experiment Tracking
+# -------------------------
+mlflow
+tensorboard
+
+# -------------------------
+# Deployment & Serving
+# -------------------------
+fastapi
+uvicorn[standard]
+pydantic
+
+# -------------------------
+# UI & Visualization
+# -------------------------
+streamlit
+matplotlib
+seaborn
+
+# -------------------------
+# Utilities
+# -------------------------
+tqdm
+python-dotenv
+rich
+
+# -------------------------
+# Testing
+# -------------------------
+pytest
