@@ -2,7 +2,7 @@
 
 import albumentations as A
 from albumentations.pytorch import ToTensorV2
-from config import IMG_SIZE
+from utils.config import IMG_SIZE
 
 
 def get_train_transforms():
