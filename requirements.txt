@@ -1,49 +1,53 @@
-# -------------------------
-# Core Python + Deep Learning
-# -------------------------
-torch
-torchvision
-torchaudio
-timm
+# =========================
+# Core Deep Learning
+# =========================
+# Install GPU version manually BEFORE installing requirements:
+# CUDA 12.1:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# or CUDA 11.8:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 
-# -------------------------
-# Data handling
-# -------------------------
-numpy
-pandas
+timm==0.9.12
+
+# =========================
+# Data Handling
+# =========================
+numpy==1.26.4
+pandas==2.2.2
 opencv-python
 pillow
-albumentations
-scikit-learn
+albumentations==1.4.6
+albucore==0.0.12
+scikit-learn==1.5.2
 
-# -------------------------
+# =========================
 # MLOps & Experiment Tracking
-# -------------------------
-mlflow
+# =========================
+mlflow==2.14.1
 tensorboard
 
-# -------------------------
+# =========================
 # Deployment & Serving
-# -------------------------
+# =========================
 fastapi
 uvicorn[standard]
-pydantic
+pydantic>=2.7,<3.0   # <-- FIXED HERE
 
-# -------------------------
+# =========================
 # UI & Visualization
-# -------------------------
+# =========================
 streamlit
 matplotlib
 seaborn
 
-# -------------------------
+# =========================
 # Utilities
-# -------------------------
+# =========================
 tqdm
 python-dotenv
 rich
 
-# -------------------------
+# =========================
 # Testing
-# -------------------------
+# =========================
 pytest
