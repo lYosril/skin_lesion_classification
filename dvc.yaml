@@ -1,0 +1,32 @@
+stages:
+  train_efficientnet:
+    cmd: python src/training.py --model efficientnet
+    deps:
+      - src/training.py
+      - src/models/efficientnet.py
+      - data/train.csv
+      - data/val.csv
+    outs:
+      - models/efficientnet_best.pth
+
+  train_resnet:
+    cmd: python src/training.py --model resnet
+    deps:
+      - src/training.py
+      - src/models/resnet.py
+      - data/train.csv
+      - data/val.csv
+    outs:
+      - models/resnet_best.pth
+
+  evaluate:
+    cmd: python src/evaluate.py --val_csv data/val.csv
+    deps:
+      - src/evaluate.py
+      - src/models/efficientnet.py
+      - src/models/resnet.py
+      - models/efficientnet_best.pth
+      - models/resnet_best.pth
+      - data/val.csv
+    outs:
+      - artifacts/

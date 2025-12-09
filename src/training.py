@@ -3,17 +3,19 @@
 import argparse
 import os
 import mlflow
+import mlflow.pytorch
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classification_report
 
 from data.dataset import HAM10000Dataset
 from data.preprocessing import get_train_transforms, get_valid_transforms
 
 from models.efficientnet import EfficientNetB0
 from models.resnet import ResNet50
-
-from sklearn.metrics import accuracy_score, f1_score
 
 
 # ---------------------------------------------------------------
@@ -74,14 +76,36 @@ def validate(model, loader, criterion, device):
     acc = accuracy_score(all_labels, all_preds)
     f1 = f1_score(all_labels, all_preds, average="weighted")
 
-    return running_loss / len(loader), acc, f1
+    return running_loss / len(loader), acc, f1, all_labels, all_preds
+
+
+# ---------------------------------------------------------------
+# Save Confusion Matrix to MLflow
+# ---------------------------------------------------------------
+def log_confusion_matrix(labels, preds, class_names, save_path="artifacts/confusion_matrix.png"):
+    os.makedirs("artifacts", exist_ok=True)
+
+    cm = confusion_matrix(labels, preds)
+    plt.figure(figsize=(8, 6))
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+                xticklabels=class_names, yticklabels=class_names)
+    plt.xlabel("Predicted")
+    plt.ylabel("True")
+    plt.title("Confusion Matrix")
+    plt.tight_layout()
+    plt.savefig(save_path)
+    plt.close()
+
+    mlflow.log_artifact(save_path)
 
 
 # ---------------------------------------------------------------
 # Main Training Flow
 # ---------------------------------------------------------------
 def main(args):
-    # MLflow experiment setup
+
+    # MLflow setup
+    mlflow.set_tracking_uri("file:./mlruns")
     mlflow.set_experiment("HAM10000 Classification")
 
     with mlflow.start_run(run_name=args.model):
@@ -116,7 +140,7 @@ def main(args):
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
 
-        # Log params in MLflow
+        # Log hyperparameters
         mlflow.log_params({
             "model": args.model,
             "batch_size": args.batch_size,
@@ -124,8 +148,10 @@ def main(args):
             "epochs": args.epochs
         })
 
+        class_names = ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
+
         # -----------------------------
-        # Training
+        # Training Loop
         # -----------------------------
         best_val_acc = 0
 
@@ -135,7 +161,7 @@ def main(args):
             train_loss, train_acc, train_f1 = train_one_epoch(
                 model, train_loader, criterion, optimizer, device
             )
-            val_loss, val_acc, val_f1 = validate(
+            val_loss, val_acc, val_f1, labels, preds = validate(
                 model, val_loader, criterion, device
             )
 
@@ -156,10 +182,18 @@ def main(args):
             if val_acc > best_val_acc:
                 best_val_acc = val_acc
                 os.makedirs("models", exist_ok=True)
+
                 model_path = f"models/{args.model}_best.pth"
                 torch.save(model.state_dict(), model_path)
                 mlflow.log_artifact(model_path)
+
+                # Log confusion matrix
+                log_confusion_matrix(labels, preds, class_names)
+
                 print(f"🔥 Saved best model → {model_path}")
+
+        # Save full MLflow model (for API deployment)
+        mlflow.pytorch.log_model(model, "final_pytorch_model")
 
         print("\nTraining complete.")
 

@@ -1,0 +1,83 @@
+schema: '2.0'
+stages:
+  train_efficientnet:
+    cmd: python src/training.py --model efficientnet
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: 24ea7cf9a53a248a763ce9e9a5348c71
+      size: 416642
+    - path: data/val.csv
+      hash: md5
+      md5: ee5a7bc9372d0d0579d00697195ec96f
+      size: 104174
+    - path: src/models/efficientnet.py
+      hash: md5
+      md5: 0b4f5cc851dc44cb46002ed29d09c910
+      size: 549
+    - path: src/training.py
+      hash: md5
+      md5: 092254c544f2adf9cad92be395b72ba8
+      size: 7377
+    outs:
+    - path: models/efficientnet_best.pth
+      hash: md5
+      md5: 6118af7956818a5b5393fd825aa2e872
+      size: 16367386
+  train_resnet:
+    cmd: python src/training.py --model resnet
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: 24ea7cf9a53a248a763ce9e9a5348c71
+      size: 416642
+    - path: data/val.csv
+      hash: md5
+      md5: ee5a7bc9372d0d0579d00697195ec96f
+      size: 104174
+    - path: src/models/resnet.py
+      hash: md5
+      md5: de913e089694869a08a94e95f88fb5ad
+      size: 554
+    - path: src/training.py
+      hash: md5
+      md5: 092254c544f2adf9cad92be395b72ba8
+      size: 7377
+    outs:
+    - path: models/resnet_best.pth
+      hash: md5
+      md5: d992ce706b1574efa3d1d4375de15fe8
+      size: 94411202
+  evaluate:
+    cmd: python src/evaluate.py --val_csv data/val.csv
+    deps:
+    - path: data/val.csv
+      hash: md5
+      md5: ee5a7bc9372d0d0579d00697195ec96f
+      size: 104174
+    - path: models/efficientnet_best.pth
+      hash: md5
+      md5: 6118af7956818a5b5393fd825aa2e872
+      size: 16367386
+    - path: models/resnet_best.pth
+      hash: md5
+      md5: d992ce706b1574efa3d1d4375de15fe8
+      size: 94411202
+    - path: src/evaluate.py
+      hash: md5
+      md5: 27bd3677120617a0df79eed1dd87f332
+      size: 8424
+    - path: src/models/efficientnet.py
+      hash: md5
+      md5: 0b4f5cc851dc44cb46002ed29d09c910
+      size: 549
+    - path: src/models/resnet.py
+      hash: md5
+      md5: de913e089694869a08a94e95f88fb5ad
+      size: 554
+    outs:
+    - path: artifacts/
+      hash: md5
+      md5: d2ea136692068f8396f543fe850404bd.dir
+      size: 173380
+      nfiles: 7
