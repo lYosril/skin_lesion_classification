@@ -1,0 +1,83 @@
+# -------------------------
+# GLOBAL IGNORE EVERYTHING
+# -------------------------
+*
+
+# -------------------------
+# KEEP ONLY WHAT DOCKER NEEDS
+# -------------------------
+
+# Requirements
+!requirements.txt
+
+# API code
+!src/
+!src/api/
+!src/api/*.py
+!src/models/
+!src/models/*.py
+!src/utils/
+!src/utils/*.py
+
+# Streamlit app folder
+!streamlit_app/
+!streamlit_app/*.py
+
+# Model weights
+!models/
+!models/*.pth
+
+# -------------------------
+# ALLOW ONLY CLEAN, NEEDED FILES
+# -------------------------
+
+# DVC tracked files (if needed)
+!.dvc/
+!.dvc/config
+!.dvcignore
+
+# Project metadata
+!README.md
+!docker-compose.yml
+!Dockerfile
+!api.Dockerfile
+!streamlit.Dockerfile
+
+# -------------------------
+# IGNORE JUNK & LARGE FILES
+# -------------------------
+# Python garbage
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.env/
+.env*/ 
+*.env
+
+# Data files (not needed in Docker unless required)
+data/
+raw_data/
+*.csv
+*.zip
+*.tar
+*.gz
+
+# IDE files
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Git
+.git/
+.gitignore

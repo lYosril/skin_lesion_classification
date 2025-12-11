@@ -5,24 +5,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.api
-    container_name: skin_api
-    restart: always
+    container_name: skin-api
     ports:
       - "8000:8000"
-    environment:
-      - MODEL_PATH=/app/models/resnet_best.pth
-    volumes:
-      - ./models:/app/models
+    restart: always
 
   streamlit:
     build:
       context: .
       dockerfile: Dockerfile.streamlit
-    container_name: skin_streamlit
-    restart: always
+    container_name: skin-ui
     ports:
       - "8501:8501"
-    environment:
-      - API_URL=http://api:8000
     depends_on:
       - api
+    restart: always

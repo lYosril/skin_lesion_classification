@@ -1,22 +1,15 @@
 FROM python:3.10-slim
 
-ENV PYTHONUNBUFFERED=1
-
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1 \
-    && rm -rf /var/lib/apt/lists/*
+# Copy requirements and install packages
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir streamlit pillow requests numpy torch
 
-# Copy requirements
-COPY requirements.txt /app/requirements.txt
-
-# Copy ONLY what the UI needs
-COPY streamlit_app /app/streamlit_app
-COPY src/api/class_info.py /app/src/api/class_info.py
-
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy your Streamlit app
+COPY streamlit_app/ ./streamlit_app/
+COPY src/ ./src/
 
 EXPOSE 8501
 
