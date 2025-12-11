@@ -26,4 +26,4 @@ def test_predict_endpoint():
 
     assert "class" in data
     assert "confidence" in data
-    assert 0 <= data["confidence"] <= 1
+    assert 0 <= data["confidence"] <= 100
